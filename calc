@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime Eternal DPS Calculator</title>
+  <style>
+    body {
+      background-color: #8f99fb; /* Periwinkle Blue */
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #fff;
+      margin: 0;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      width: 320px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 4px;
+      font-size: 1rem;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      background-color: #fff;
+      color: #8f99fb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #e5e5ff;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>DPS Time-to-Kill Calculator</h1>
+
+    <label for="enemyHealth">Enemy Health (HP)</label>
+    <input type="number" id="enemyHealth" placeholder="Enter enemy HP" />
+
+    <label for="dps">Your Damage per Second (DPS)</label>
+    <input type="number" id="dps" placeholder="Enter your DPS" />
+
+    <button onclick="calculateTTK()">Calculate</button>
+
+    <div class="result" id="result">Enter values above</div>
+  </div>
+
+  <script>
+    function calculateTTK() {
+      const hp = parseFloat(document.getElementById('enemyHealth').value);
+      const dps = parseFloat(document.getElementById('dps').value);
+      const result = document.getElementById('result');
+
+      if (!hp || !dps || dps <= 0) {
+        result.textContent = 'Please enter valid numbers for both fields.';
+        return;
+      }
+
+      const seconds = hp / dps;
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = (seconds % 60).toFixed(2);
+
+      result.textContent = `Time to Kill: ${minutes}m ${remainingSeconds}s`;
+    }
+  </script>
+</body>
+</html>
